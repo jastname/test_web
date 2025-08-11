@@ -1,0 +1,18 @@
+<beans xmlns="http://www.springframework.org/schema/beans" 
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans 
+                           http://www.springframework.org/schema/beans/spring-beans-4.0.xsd">
+
+    <!-- SqlSessionFactoryBean 설정 (하나만!) -->
+    <bean id="sqlSessionFactory" class="org.mybatis.spring.SqlSessionFactoryBean">
+        <property name="dataSource" ref="dataSource"/>
+        <property name="mapperLocations" value="classpath:/egovframework/sqlmap/fuck/*.xml"/>
+    </bean>
+
+    <!-- Mapper 인터페이스 자동 스캔 -->
+	<bean class="org.mybatis.spring.mapper.MapperScannerConfigurer">
+	    <property name="basePackage" value="egovframework.example.sample.service.impl,egovframework.fuck.service.impl"/>
+	</bean>
+
+
+</beans>
